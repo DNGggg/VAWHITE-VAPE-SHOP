@@ -1,0 +1,10 @@
+[
+  { "name": "Maycol USHH", "stars": 5, "verified": false,
+    "text": "La página tiene una presentación muy atractiva. Los productos están organizados de manera elegante y las imágenes permiten apreciar muy bien cada detalle del diseño." },
+  { "name": "Daniel N", "stars": 5, "verified": false,
+    "text": "Me gusta que cada producto tenga su propia descripción, fotografías y especificaciones. Esto hace que la información sea más clara y facilita conocer las características de cada modelo." },
+  { "name": "Arturo bb", "stars": 5, "verified": false,
+    "text": "La navegación es sencilla y dinámica. Me parece excelente que se pueda explorar el catálogo, visualizar diferentes modelos y encontrar información sin complicaciones." },
+  { "name": "Maria B", "stars": 5, "verified": false,
+    "text": "Una página visualmente atractiva, con información fácil de encontrar y una estructura intuitiva. La experiencia de navegación es agradable y transmite una imagen profesional." }
+]

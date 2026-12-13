@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es-EC" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VAWHITE · Vapeo original en Ecuador · Solo +18</title>
+  <meta name="claude:search" content="Prototipo de tienda online oscura y premium de vapeo en Ecuador con puerta de edad +18, catálogo de desechables ilustrados con precios por cantidad de puffs y fichas técnicas, sección navideña con nieve, luces y regalos que se abren, promociones animadas, checkout con verificación de edad y un asistente de chat que vuela por la pantalla soltando vapor. Estilo e-commerce tecnológico negro con acento cian y dorado.">
+  <meta name="description" content="Tienda de vapeo 100 % original en Riobamba con envíos a todo Ecuador y programa de reciclaje Drop Points. Venta exclusiva a mayores de 18 años.">
+  <meta name="theme-color" content="#0B0B0C">
+  <link rel="icon" href="brand/vawhite-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="brand/favicon-180.png">
+  <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="VAWHITE · Vapeo original en Ecuador">
+  <meta property="og:description" content="Productos originales, asesoría y reciclaje con Drop Points. Solo mayores de 18.">
+  <meta property="og:image" content="brand/vawhite-icono-app-1024.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Antes del primer pintado: si no hay cookie de edad, el contenido queda oculto (no hay parpadeo).
+    document.documentElement.classList.remove('no-js');
+    if (!/(?:^|; )vw_age=1/.test(document.cookie)) document.documentElement.classList.add('needs-gate');
+  </script>
+  <style>.needs-gate body .page{visibility:hidden}</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "name": "VAWHITE", "logo": "brand/vawhite-icono-app-1024.png" },
+      { "@type": "Store", "name": "VAWHITE Riobamba",
+        "address": { "@type": "PostalAddress", "addressLocality": "Riobamba", "addressCountry": "EC", "streetAddress": "[PENDIENTE]" },
+        "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "10:00", "closes": "19:00" }]
+      },
+      { "@type": "WebSite", "name": "VAWHITE", "potentialAction": { "@type": "SearchAction", "target": "/buscar?q={q}", "query-input": "required name=q" } }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<!-- ===================== 1. PUERTA DE EDAD (capa 1 de 3) ===================== -->
+<div class="age-gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title" aria-describedby="age-desc" hidden>
+  <div class="age-gate__card">
+    <img class="age-gate__logo" src="brand/vawhite-logo-animado.svg" width="386" height="120" alt="VAWHITE">
+    <span class="badge-18" style="color:var(--warning-text)" aria-hidden="true">+18</span>
+    <h2 id="age-title">¿Tienes 18 años o más?</h2>
+    <p id="age-desc">Este sitio vende productos con nicotina, una sustancia adictiva. La venta a menores de 18 años está prohibida en Ecuador.</p>
+    <div class="age-gate__actions">
+      <a class="btn btn--secondary" href="menor-de-edad.html" id="age-no">No</a>
+      <button class="btn btn--primary" type="button" id="age-yes">Sí, soy mayor de edad</button>
+    </div>
+    <p class="age-gate__legal">Guardamos tu respuesta en una cookie técnica durante 30 días. En el checkout y en la entrega volveremos a verificar tu edad.</p>
+  </div>
+</div>
+
+<div class="page">
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- Franja fija de advertencia sanitaria -->
+  <aside class="health-warning" aria-label="Advertencia sanitaria">
+    <span class="badge-18" aria-hidden="true">+18</span>
+    <p><strong>Este producto contiene nicotina, una sustancia adictiva.</strong> Solo para mayores de 18 años.</p>
+  </aside>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="header">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="container">
+      <a class="brand-link" href="./" aria-label="VAWHITE, ir al inicio">
+        <img src="brand/vawhite-horizontal-oscuro.svg" width="386" height="120" alt="">
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+          <li><a href="./" aria-current="page">Inicio</a></li>
+          <li><a href="#catalogo" data-filter-link="all">Dispositivos</a></li>
+          <li><a href="#catalogo" data-filter-link="30000">30K puffs</a></li>
+          <li><a href="#navidad">Navidad</a></li>
+          <li><a href="#catalogo" data-filter-link="all">Desechables</a></li>
+          <li><a href="#drop-points">Drop Points</a></li>
+          <li><a href="#faq">Guía</a></li>
+          <li><a href="#tienda">Nosotros</a></li>
+          <li><a href="#tienda">Contacto</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <div class="search-wrap">
+          <button class="icon-btn" type="button" id="search-btn" aria-expanded="false" aria-controls="search-panel" aria-label="Buscar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <div class="search-panel" id="search-panel">
+            <form class="field" role="search" action="#catalogo" id="search-form">
+              <label for="q">Buscar productos</label>
+              <input class="input" id="q" name="q" type="search" autocomplete="off" placeholder="Pod, sabor, resistencia…" aria-describedby="q-hint">
+              <span id="q-hint" class="visually-hidden">Las sugerencias aparecen debajo.</span>
+            </form>
+            <ul class="suggestions" aria-label="Sugerencias">
+              <li><a href="#navidad">Edición Navidad premium</a></li>
+              <li><a href="#catalogo" data-filter-link="30000">30K puffs · mejor valor</a></li>
+              <li><a href="#catalogo" data-flavor-link="mentolado">Sabores mentolados</a></li>
+              <li><a href="#drop-points">¿Cómo funcionan los Drop Points?</a></li>
+            </ul>
+          </div>
+        </div>
+        <a class="icon-btn hide-sm" href="#cuenta" aria-label="Mi cuenta y mis créditos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        </a>
+        <button class="icon-btn" type="button" id="cart-btn" aria-controls="cart-drawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 7h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="visually-hidden">Carrito, </span><span class="cart-count" id="cart-count" data-empty="true">0</span><span class="visually-hidden"> productos</span>
+        </button>
+        <button class="icon-btn menu-toggle" type="button" id="menu-btn" aria-controls="menu-drawer" aria-expanded="false" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <!-- Póster = LCP. Cuando exista el video real (§5.4) colocar en /media/hero:
+             hero-desktop.webm/.mp4 (1920×1080) y hero-mobile.webm/.mp4 (1080×1920) y definir data-video="on". -->
+        <div class="hero__poster"></div>
+        <div class="hero__grid"><i></i></div>
+        <div class="hero__beams"><i></i><i></i><i></i></div>
+        <canvas id="fog" width="1280" height="720"></canvas>
+      </div>
+      <div class="hero__floats" id="hero-floats" aria-hidden="true"></div>
+      <svg class="hero__mono" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <radialGradient id="g" cx="50%" cy="25%" r="50%"><stop offset="0" stop-color="#8BF0FA" stop-opacity=".5"/><stop offset="1" stop-color="#8BF0FA" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle class="glow" cx="50" cy="25" r="20" fill="url(#g)"/>
+        <g class="orbits" fill="none">
+          <ellipse id="orb1" cx="50" cy="52" rx="46" ry="11" stroke="#8BF0FA" stroke-opacity=".22" stroke-width=".35" transform="rotate(-12 50 52)"/>
+          <ellipse id="orb2" cx="50" cy="52" rx="38" ry="18" stroke="#2DD4BF" stroke-opacity=".16" stroke-width=".3" stroke-dasharray="1.2 2.4" transform="rotate(18 50 52)"/>
+          <circle r="1.1" fill="#8BF0FA"><animateMotion dur="11s" repeatCount="indefinite" rotate="auto"><mpath href="#orb1"/></animateMotion></circle>
+          <circle r=".8" fill="#2DD4BF"><animateMotion dur="15s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#orb2"/></animateMotion></circle>
+          <circle r=".6" fill="#fff" opacity=".8"><animateMotion dur="11s" begin="-5.5s" repeatCount="indefinite"><mpath href="#orb1"/></animateMotion></circle>
+        </g>
+        <polyline class="w" points="8,22 29,80 50,42 71,80 92,22" fill="none" stroke="#F5F6F7" stroke-width="1.1" stroke-linejoin="miter" stroke-miterlimit="12"/>
+        <circle class="drop" cx="50" cy="25" r="2.2" fill="#8BF0FA"/>
+      </svg>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero__content hero-in">
+          <span class="eyebrow">VAWHITE · Riobamba · Ecuador</span>
+          <h1 id="hero-title"><span class="outline">Vapeo puro,</span><br><span class="metal">auténtico.</span></h1>
+          <p class="hero__lead">Dispositivos, desechables y e-liquids originales para adultos, con asesoría personalizada y un programa de reciclaje que convierte tus desechables usados en recompensas.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary" href="#catalogo">Ver catálogo <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--secondary" href="#drop-points">Conoce los Drop Points</a>
+          </div>
+          <ul class="hero__meta">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Originales <span class="pending">[respaldo PENDIENTE]</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Envíos nacionales <span class="pending">[tabla PENDIENTE]</span></li>
+          </ul>
+        </div>
+      </div>
+      <button class="media-toggle" type="button" id="media-toggle" aria-pressed="false">
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M7 5v14l12-7z"/></svg>
+        <span>Pausar animación</span>
+      </button>
+    </section>
+
+    <!-- ===================== MARQUEE ===================== -->
+    <div class="marquee" id="marquee">
+      <div class="marquee__track">
+        <ul><li>Envío a todo Ecuador</li><li>100 % originales</li><li>Drop Points · recicla y suma</li><li>Asesoría por WhatsApp</li><li>Solo +18</li></ul>
+        <ul aria-hidden="true"><li>Envío a todo Ecuador</li><li>100 % originales</li><li>Drop Points · recicla y suma</li><li>Asesoría por WhatsApp</li><li>Solo +18</li></ul>
+      </div>
+      <button class="icon-btn marquee__pause" type="button" id="marquee-pause" aria-pressed="false" aria-label="Pausar cinta de beneficios">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12" rx="1"/><rect x="13.5" y="6" width="3.5" height="12" rx="1"/></svg>
+      </button>
+    </div>
+
+    <!-- ===================== LANZAMIENTOS ===================== -->
+    <section class="section" aria-labelledby="launch-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Lanzamientos</span>
+            <h2 id="launch-title">Más puffs, más pantalla</h2>
+            <p>Los formatos de 20K y 30K: dual mesh, pantalla de batería y líquido, y el mejor rendimiento por dólar.</p>
+          </div>
+        </div>
+        <div class="carousel reveal" role="region" aria-roledescription="carrusel" aria-label="Lanzamientos" id="carousel">
+          <div class="carousel__viewport" id="carousel-viewport" tabindex="0" aria-live="off">
+            <!-- Slides generados en JS desde catalogo (destacado: sí) -->
+          </div>
+          <div class="carousel__controls">
+            <div class="dots" id="carousel-dots" role="group" aria-label="Elegir lanzamiento"></div>
+            <button class="round-btn" type="button" id="carousel-play" aria-label="Pausar carrusel" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12" rx="1"/><rect x="13.5" y="6" width="3.5" height="12" rx="1"/></svg>
+            </button>
+            <button class="round-btn" type="button" id="carousel-prev" aria-label="Lanzamiento anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button class="round-btn" type="button" id="carousel-next" aria-label="Lanzamiento siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== NAVIDAD · PREMIUM ===================== -->
+    <section class="section xmas" id="navidad" aria-labelledby="xmas-title">
+      <canvas class="xmas__snow" id="snow" aria-hidden="true"></canvas>
+      <svg class="xmas__lights" viewBox="0 0 1200 60" aria-hidden="true">
+        <path d="" fill="none" stroke="#3A3D42" stroke-width="2"/>
+        <g id="bulbs"></g>
+      </svg>
+      <div class="xmas__ornaments" aria-hidden="true">
+        <span class="orn" style="--c:#E63946;--len:70px;--dur:3.6s;left:6%"><i></i></span>
+        <span class="orn" style="--c:#F4C95D;--len:110px;--dur:4.4s;left:14%"><i></i></span>
+        <span class="orn" style="--c:#8BF0FA;--len:56px;--dur:3.1s;right:9%"><i></i></span>
+        <span class="orn" style="--c:#2D9A4E;--len:96px;--dur:4.0s;right:17%"><i></i></span>
+      </div>
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow xmas__eyebrow">Edición limitada · Temporada 2026</span>
+            <h2 id="xmas-title" class="xmas__title">Navidad <span>Premium</span></h2>
+            <p>Cuatro sabores de temporada en formato 20K y 30K, con envoltura de regalo. Pasa el cursor o toca cada caja para abrirla.</p>
+          </div>
+          <div class="countdown" id="countdown" aria-live="off">
+            <span class="countdown__label">Faltan para Navidad</span>
+            <div class="countdown__grid">
+              <div><b data-u="d">00</b><small>días</small></div>
+              <div><b data-u="h">00</b><small>horas</small></div>
+              <div><b data-u="m">00</b><small>min</small></div>
+              <div><b data-u="s">00</b><small>seg</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="xmas__grid" id="xmas-grid"></div>
+        <p class="xmas__note">Nombres y sabores de la edición: concepto pendiente de confirmar con el proveedor. Precio según los puffs, IVA incluido. Producto con nicotina, solo +18.</p>
+      </div>
+    </section>
+
+    <!-- ===================== CATÁLOGO ===================== -->
+    <section class="section" id="catalogo" aria-labelledby="cat-title" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Catálogo</span>
+            <h2 id="cat-title">Elige tus puffs</h2>
+            <p>Precio final con IVA según la cantidad de puffs. Cuantos más puffs, menos pagas por cada 1.000.</p>
+          </div>
+        </div>
+        <div class="filters reveal">
+          <div class="chips" role="group" aria-label="Filtrar por puffs" id="filters"></div>
+          <div class="chips" role="group" aria-label="Filtrar por sabor" id="flavors"></div>
+        </div>
+        <ol class="price-ladder reveal" id="ladder" aria-label="Precio por cantidad de puffs"></ol>
+        <p class="visually-hidden" aria-live="polite" id="filter-status"></p>
+        <div class="grid-products" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== VALORES ===================== -->
+    <section class="section" aria-labelledby="values-title" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="eyebrow">Por qué VAWHITE</span><h2 id="values-title">Compra con criterio</h2></div></div>
+        <div class="values">
+          <article class="value reveal" style="--d:0ms">
+            <div class="value__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+            <h3>Autenticidad</h3>
+            <p>Trabajamos con distribuidores autorizados. Cuando el fabricante ofrece código de verificación, te explicamos cómo comprobarlo en la ficha del producto.</p>
+          </article>
+          <article class="value reveal" style="--d:60ms">
+            <div class="value__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9.5h1.5V15M13.5 9.5h1.8a1.2 1.2 0 0 1 0 2.4h-1a1.3 1.3 0 0 0 0 2.6H16"/></svg></div>
+            <h3>Vapeo responsable</h3>
+            <p>Venta exclusiva a mayores de 18 años, con verificación de edad al entrar, al pagar y al entregar. Productos con advertencias sanitarias oficiales.</p>
+          </article>
+          <article class="value reveal" style="--d:120ms">
+            <div class="value__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg></div>
+            <h3>Asesoría</h3>
+            <p>Te ayudamos a elegir dispositivo, resistencias compatibles y mantenimiento, en tienda o por WhatsApp.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DROP POINTS ===================== -->
+    <section class="section drop" id="drop-points" aria-labelledby="drop-title">
+      <div class="container drop__grid">
+        <div class="reveal">
+          <span class="eyebrow">Programa de reciclaje</span>
+          <h2 id="drop-title" style="margin-top:1rem">VAWHITE Drop Points</h2>
+          <p style="color:var(--text-muted);margin-top:1rem">Los desechables usados no van a la basura común. Deposítalos en un ánfora autorizada, suma créditos en tu perfil y desbloquea recompensas.</p>
+          <ol class="steps">
+            <li><div><h3>Deposita</h3><p>Lleva tus desechables usados a un Drop Point. Ubicaciones <span class="pending">[PENDIENTE]</span></p></div></li>
+            <li><div><h3>Registra</h3><p>El depósito se valida en tu cuenta. Método de registro (QR, código o validación del personal) <span class="pending">[PENDIENTE]</span></p></div></li>
+            <li><div><h3>Desbloquea</h3><p>Merch exclusivo, pases a eventos y preventas para miembros.</p></div></li>
+          </ol>
+        </div>
+        <aside class="tiers reveal" style="--d:80ms" aria-labelledby="tiers-title">
+          <h3 id="tiers-title">Niveles y recompensas</h3>
+          <p style="color:var(--text-muted);font-size:.9375rem">Vista de ejemplo del panel de créditos. Los umbrales y recompensas reales se definen en la Ronda C.</p>
+          <div>
+            <div class="summary-row" style="margin-bottom:.5rem"><span>Progreso al siguiente nivel</span><span class="pending">[PENDIENTE]</span></div>
+            <div class="progress" role="img" aria-label="Barra de progreso de ejemplo, sin datos"><span style="--p:0"></span></div>
+          </div>
+          <ul class="tier-list">
+            <li><span>Nivel 1</span><span class="pending">[umbral y recompensa PENDIENTE]</span></li>
+            <li><span>Nivel 2</span><span class="pending">[umbral y recompensa PENDIENTE]</span></li>
+            <li><span>Nivel 3</span><span class="pending">[umbral y recompensa PENDIENTE]</span></li>
+          </ul>
+          <a class="btn btn--primary" href="#cuenta" style="justify-self:start">Ver mis créditos <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ / GUÍA ===================== -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="eyebrow">Guía</span><h2 id="faq-title">Preguntas frecuentes</h2></div></div>
+        <div class="faq reveal">
+          <details><summary>¿Cómo verifican mi edad?</summary><div><p>En tres momentos: al entrar al sitio, en el checkout (fecha de nacimiento y declaración, validadas en el servidor) y en la entrega, donde se solicita la cédula del receptor. En retiro en tienda también pedimos cédula.</p></div></details>
+          <details><summary>¿Cuál es la diferencia entre nic-salts y freebase?</summary><div><p>Son dos formas químicas de la nicotina en los e-liquids. Las sales de nicotina (nic-salts) suelen usarse en pods de baja potencia; la nicotina freebase, en equipos de mayor potencia. Revisa siempre la concentración en mg indicada por el fabricante y la compatibilidad con tu dispositivo.</p></div></details>
+          <details><summary>¿Cuánto cuesta el envío y cuánto tarda?</summary><div><p>Depende de la provincia y el courier. Tabla de tarifas y tiempos <span class="pending">[PENDIENTE]</span>. Siempre verás el costo exacto antes de pagar.</p></div></details>
+          <details><summary>¿Qué hago con mis desechables usados?</summary><div><p>Llévalos a un Drop Point: los gestionamos de forma separada por su batería de litio y sumas créditos en tu cuenta.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESEÑAS ===================== -->
+    <section class="section" id="resenas" aria-labelledby="rev-title" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Reseñas verificadas</span>
+            <h2 id="rev-title">Lo que dicen quienes compran</h2>
+            <p>Solo publicamos reseñas de compradores reales, después de la entrega, sin filtrar las negativas.</p>
+          </div>
+          <div class="rev-score" id="rev-score"></div>
+        </div>
+        <div class="reviews" id="reviews"></div>
+        <form class="rev-form reveal" id="rev-form" novalidate>
+          <h3>Deja tu reseña</h3>
+          <div class="rev-form__grid">
+            <div class="field"><label for="rv-name">Nombre o inicial</label><input class="input" id="rv-name" name="name" autocomplete="given-name" required aria-describedby="rv-name-err"><span class="err" id="rv-name-err"></span></div>
+            <div class="field"><label for="rv-order">Número de pedido</label><input class="input" id="rv-order" name="order" inputmode="text" required aria-describedby="rv-order-err rv-order-hint"><span class="hint" id="rv-order-hint">Sirve para verificar la compra.</span><span class="err" id="rv-order-err"></span></div>
+          </div>
+          <fieldset class="stars-input"><legend>Calificación</legend>
+            <input type="radio" name="stars" id="st5" value="5" checked><label for="st5" aria-label="5 estrellas">★</label>
+            <input type="radio" name="stars" id="st4" value="4"><label for="st4" aria-label="4 estrellas">★</label>
+            <input type="radio" name="stars" id="st3" value="3"><label for="st3" aria-label="3 estrellas">★</label>
+            <input type="radio" name="stars" id="st2" value="2"><label for="st2" aria-label="2 estrellas">★</label>
+            <input type="radio" name="stars" id="st1" value="1"><label for="st1" aria-label="1 estrella">★</label>
+          </fieldset>
+          <div class="field"><label for="rv-text">Tu opinión sobre sabor, duración y entrega</label><textarea class="input" id="rv-text" name="text" rows="3" required aria-describedby="rv-text-err"></textarea><span class="err" id="rv-text-err"></span></div>
+          <button class="btn btn--primary" type="submit">Enviar a verificación</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== TIENDA ===================== -->
+    <section class="section" id="tienda" aria-labelledby="store-title" style="padding-top:0">
+      <div class="container store">
+        <div class="store__card reveal">
+          <span class="eyebrow">Tienda física</span>
+          <h2 id="store-title">Visítanos en Riobamba</h2>
+          <dl>
+            <dt>Dirección</dt><dd><span class="pending">[PENDIENTE]</span></dd>
+            <dt>Horario</dt><dd>Lunes a sábado, 10:00–19:00 <span class="pending">[confirmar]</span></dd>
+            <dt>Retiro</dt><dd>Con cédula (solo +18)</dd>
+          </dl>
+        </div>
+        <div class="store__card reveal" style="--d:80ms">
+          <span class="eyebrow">Asesoría</span>
+          <h3 style="font-size:1.5rem">¿Dudas con tu equipo?</h3>
+          <p style="color:var(--text-muted)">Escríbenos y te ayudamos a elegir. Número de WhatsApp Business <span class="pending">[PENDIENTE]</span></p>
+          <a class="btn btn--secondary" href="#" data-wa="section" style="justify-self:start">Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="brand/vawhite-horizontal-oscuro.svg" width="180" height="56" alt="VAWHITE" style="margin-left:-10px">
+          <p style="color:var(--text-muted);margin-top:1rem;max-width:36ch;font-size:.9375rem">Vapeo original para adultos y reciclaje con recompensas. Riobamba, Ecuador.</p>
+        </div>
+        <div><h2>Tienda</h2><ul><li><a href="#catalogo">Desechables</a></li><li><a href="#catalogo">Pods recargables</a></li><li><a href="#catalogo">E-liquids</a></li><li><a href="#catalogo">Repuestos</a></li></ul></div>
+        <div><h2>Ayuda</h2><ul><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#">Envíos</a></li><li><a href="#">Cambios y devoluciones</a></li><li><a href="#tienda">Contacto</a></li></ul></div>
+        <div><h2>Legal</h2><ul><li><a href="#">Términos y condiciones</a></li><li><a href="#">Privacidad (LOPDP)</a></li><li><a href="#" id="cookie-settings">Preferencias de cookies</a></li></ul></div>
+      </div>
+      <div class="footer-legal">
+        <p><strong style="color:var(--warning-text)">Advertencia:</strong> los productos con nicotina generan adicción. Prohibida su venta a menores de 18 años (LORCT). No es un producto para dejar de fumar.</p>
+        <p>© 2026 VAWHITE · RUC <span class="pending">[PENDIENTE]</span> · Textos legales en borrador para revisión de abogado.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== OVERLAYS ===================== -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+    <div class="drawer__head">
+      <button class="icon-btn" type="button" id="cart-back" aria-label="Volver al carrito" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <h2 id="cart-title">Tu carrito</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Cerrar carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer__body" id="cart-body"></div>
+    <div class="drawer__foot" id="cart-foot"></div>
+  </aside>
+
+  <aside class="drawer drawer--left" id="menu-drawer" role="dialog" aria-modal="true" aria-label="Menú" tabindex="-1">
+    <div class="drawer__head">
+      <img src="brand/vawhite-horizontal-oscuro.svg" width="130" height="40" alt="VAWHITE">
+      <button class="icon-btn" type="button" data-close aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer__body">
+      <form class="field" role="search" action="#catalogo"><label for="q-m">Buscar productos</label><input class="input" id="q-m" type="search" placeholder="Pod, sabor, resistencia…"></form>
+      <nav class="mobile-nav" aria-label="Menú móvil">
+        <ul>
+          <li><a href="#catalogo" data-filter-link="pods">Dispositivos <span aria-hidden="true">→</span></a></li>
+          <li><a href="#catalogo" data-filter-link="eliquids">E-liquids <span aria-hidden="true">→</span></a></li>
+          <li><a href="#catalogo" data-filter-link="desechables">Desechables <span aria-hidden="true">→</span></a></li>
+          <li><a href="#drop-points">Drop Points <span aria-hidden="true">→</span></a></li>
+          <li><a href="#faq">Guía <span aria-hidden="true">→</span></a></li>
+          <li><a href="#tienda">Nosotros y contacto <span aria-hidden="true">→</span></a></li>
+          <li><a href="#cuenta">Mi cuenta <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-labelledby="cookie-title" hidden>
+    <h2 id="cookie-title" style="font-size:1.0625rem">Cookies</h2>
+    <p>Usamos cookies técnicas necesarias (por ejemplo, la de verificación de edad). Con tu permiso, también usaremos cookies de analítica para mejorar la tienda. Puedes cambiar tu elección cuando quieras.</p>
+    <div class="cookie-banner__actions">
+      <button class="btn btn--secondary" type="button" data-consent="denied">Rechazar</button>
+      <button class="btn btn--secondary" type="button" data-consent="granted">Aceptar</button>
+    </div>
+  </div>
+
+
+  <div class="qv" id="quickview" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="qv__card" tabindex="-1">
+      <button class="icon-btn qv__close" type="button" data-qv-close aria-label="Cerrar detalles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="qv__body" id="qv-body"></div>
+    </div>
+  </div>
+
+  <aside class="promos" id="promos" aria-label="Promociones" aria-live="polite"></aside>
+
+  <aside class="dock" aria-label="Accesos rápidos">
+    <button class="wa-float" id="wa-float" type="button" data-wa="float" aria-controls="wa-panel" aria-expanded="false">
+      <span class="wa-float__ring" aria-hidden="true"></span>
+      <span class="wa-float__icon wa-float__icon--wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg></span>
+      <span class="wa-float__icon wa-float__icon--x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+      <span class="wa-float__label">¿Dudas? <b>Escríbenos</b></span>
+      <span class="visually-hidden">Abrir WhatsApp de VAWHITE</span>
+    </button>
+    <button class="vape-cta" type="button" id="vape-cta" aria-controls="cart-drawer" aria-expanded="false">
+      <span class="vape-cta__label">Pedido <b id="vape-cta-total"></b></span>
+      <svg class="vape-cta__device" viewBox="0 0 60 120" aria-hidden="true">
+        <defs><linearGradient id="vcta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8BF0FA"/><stop offset="1" stop-color="#2DD4BF"/></linearGradient></defs>
+        <path d="M21 26 23 6q7-4 14 0l2 20Z" fill="#141518"/>
+        <rect x="10" y="24" width="40" height="88" rx="14" fill="url(#vcta)"/>
+        <rect x="15" y="32" width="5" height="60" rx="2.5" fill="#fff" opacity=".35"/>
+        <rect x="19" y="46" width="22" height="26" rx="5" fill="#04201F"/>
+        <path d="M24 55h12l-1.5 9h-9Z M27 55a3 3 0 0 1 6 0" fill="none" stroke="#8BF0FA" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+      <span class="vape-cta__count" id="vape-cta-count" data-empty="true">0</span>
+      <span class="visually-hidden"> productos en el carrito</span>
+    </button>
+    <button class="vapi" type="button" id="vapi" aria-controls="vapi-chat" aria-expanded="false" aria-label="VAPI: abrir chat de ayuda">
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <defs>
+          <radialGradient id="vapi-b" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#E6FDFF"/><stop offset=".45" stop-color="#8BF0FA"/><stop offset="1" stop-color="#0E8F9C"/></radialGradient>
+          <linearGradient id="vapi-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062B2D"/><stop offset="1" stop-color="#021213"/></linearGradient>
+          <filter id="vapi-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <ellipse class="vapi__ring" cx="40" cy="71" rx="17" ry="3.5" fill="none" stroke="#8BF0FA" stroke-width="1.5" opacity=".6"/>
+        <g class="vapi__body">
+          <path d="M40 4C40 4 15 31 15 46a25 25 0 0 0 50 0C65 31 40 4 40 4Z" fill="url(#vapi-b)"/>
+          <ellipse cx="30" cy="26" rx="4" ry="8" fill="#fff" opacity=".55" transform="rotate(28 30 26)"/>
+          <rect x="21" y="35" width="38" height="25" rx="12.5" fill="url(#vapi-v)"/>
+          <rect x="21" y="35" width="38" height="25" rx="12.5" fill="none" stroke="#fff" stroke-opacity=".18"/>
+          <g class="vapi__face" filter="url(#vapi-glow)">
+            <g class="vapi__eyes">
+              <rect class="vapi__eye" x="29" y="40" width="6" height="9" rx="3" fill="#8BF0FA"/>
+              <rect class="vapi__eye" x="45" y="40" width="6" height="9" rx="3" fill="#8BF0FA"/>
+              <circle cx="33.4" cy="42.2" r="1" fill="#fff" opacity=".9"/><circle cx="49.4" cy="42.2" r="1" fill="#fff" opacity=".9"/>
+            </g>
+            <g class="vapi__happy" fill="none" stroke="#8BF0FA" stroke-width="2.2" stroke-linecap="round"><path d="M29 46q3-5 6 0"/><path d="M45 46q3-5 6 0"/></g>
+            <path class="vapi__smile" d="M35 53.5q5 3.6 10 0" fill="none" stroke="#8BF0FA" stroke-width="2" stroke-linecap="round"/>
+            <ellipse class="vapi__talk" cx="40" cy="54" rx="3.4" ry="2.4" fill="#8BF0FA"/>
+          </g>
+        </g>
+      </svg>
+      <span class="vapi__tag" aria-hidden="true">VAPI</span>
+    </button>
+  </aside>
+
+  <section class="wa-panel" id="wa-panel" role="dialog" aria-modal="false" aria-labelledby="wa-title" hidden>
+    <header class="wa-panel__head">
+      <span class="wa-panel__avatar" aria-hidden="true"><img src="brand/vawhite-icono-app.svg" width="40" height="40" alt=""></span>
+      <div><h2 id="wa-title">VAWHITE · WhatsApp</h2><p><i class="wa-dot" aria-hidden="true"></i><span id="wa-status">…</span></p></div>
+      <button class="icon-btn" type="button" id="wa-close" aria-label="Cerrar WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="wa-panel__body">
+      <p class="wa-bubble">Hola, ¿en qué te ayudamos? Elige un tema, revisa el mensaje y ábrelo en WhatsApp. Atendemos solo a mayores de 18 años.</p>
+      <div class="wa-topics chips" id="wa-topics" role="group" aria-label="Tema del mensaje"></div>
+      <div class="field">
+        <label for="wa-text">Tu mensaje</label>
+        <textarea class="input" id="wa-text" rows="4" maxlength="800"></textarea>
+      </div>
+    </div>
+    <footer class="wa-panel__foot">
+      <a class="btn btn--wa" id="wa-go" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l2.5 8.5L3 20.5Zm2.5-8.5H13"/></svg>Abrir en WhatsApp
+      </a>
+      <button class="btn btn--ghost" type="button" id="wa-copy">Copiar</button>
+      <p class="wa-panel__num">Número: <span id="wa-number"></span></p>
+    </footer>
+  </section>
+
+  <section class="chat" id="vapi-chat" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+    <header class="chat__head">
+      <span class="chat__avatar" aria-hidden="true"><svg viewBox="0 0 80 80"><path d="M40 4C40 4 15 31 15 46a25 25 0 0 0 50 0C65 31 40 4 40 4Z" fill="#8BF0FA"/><rect x="21" y="35" width="38" height="25" rx="12.5" fill="#021213"/><rect class="vapi__eye" x="29" y="40" width="6" height="9" rx="3" fill="#8BF0FA"/><rect class="vapi__eye" x="45" y="40" width="6" height="9" rx="3" fill="#8BF0FA"/><path d="M35 53.5q5 3.6 10 0" fill="none" stroke="#8BF0FA" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <div><h2 id="chat-title">VAPI</h2><p>Asistente de VAWHITE · responde al instante</p></div>
+      <button class="icon-btn" type="button" id="vapi-fly" aria-pressed="false" title="Fijar o soltar a VAPI">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 17v5M8 3h8l-1 7 3 3H6l3-3-1-7Z"/></svg><span class="visually-hidden">Dejar de volar</span>
+      </button>
+      <button class="icon-btn" type="button" id="vapi-close" aria-label="Cerrar chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <ol class="chat__log" id="chat-log" aria-live="polite" aria-label="Conversación"></ol>
+    <div class="chat__quick" id="chat-quick" role="group" aria-label="Preguntas rápidas"></div>
+    <form class="chat__form" id="chat-form">
+      <label for="chat-input" class="visually-hidden">Escribe tu pregunta</label>
+      <input class="input" id="chat-input" autocomplete="off" placeholder="Pregúntale a VAPI…" maxlength="300">
+      <button class="btn btn--primary" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </section>
+
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+  <div class="toast" id="toast" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg><span></span></div>
+  <p class="visually-hidden" aria-live="polite" id="live"></p>
+</div>
+
+<script src="js/data.js" defer></script>
+<script src="js/art.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/season.js" defer></script>
+<script src="js/vapi.js" defer></script>
+<script src="js/whatsapp.js" defer></script>
+</body>
+</html>

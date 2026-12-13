@@ -1,0 +1,10 @@
+{
+  "name": "vawhite-web",
+  "version": "3.1.0",
+  "private": true,
+  "description": "VAWHITE · tienda estática (HTML, CSS y JS sin dependencias)",
+  "scripts": {
+    "start": "npx --yes serve -l 5500 .",
+    "start:py": "python -m http.server 5500"
+  }
+}
